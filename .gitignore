@@ -3,4 +3,11 @@
 site/
 docs/.vitepress/dist
 docs/.vitepress/cache
+docs/.vitepress/.temp/
 node_modules/
+
+# Local training timer and Python runtime files
+/.training/
+__pycache__/
+*.py[cod]
+.venv/

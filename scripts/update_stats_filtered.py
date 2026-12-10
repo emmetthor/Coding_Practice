@@ -49,8 +49,8 @@ def get_field(text: str, field_name: str) -> str | None:
     """
 
     pattern = re.compile(
-        rf"^\s*(?://\s*|\*\s*)?"
-        rf"{re.escape(field_name)}\s*:\s*(.*?)\s*$",
+        rf"^[ \t]*(?://[ \t]*|\*[ \t]*)?"
+        rf"{re.escape(field_name)}[ \t]*:[ \t]*([^\r\n]*?)[ \t]*\r?$",
         flags=re.MULTILINE | re.IGNORECASE,
     )
 
@@ -59,7 +59,7 @@ def get_field(text: str, field_name: str) -> str | None:
     if match is None:
         return None
 
-    return match.group(1).strip()
+    return match.group(1).split("*/", 1)[0].strip()
 
 
 def get_integer_field(

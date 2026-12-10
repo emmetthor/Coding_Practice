@@ -1,10 +1,38 @@
 # Coding_Practice
 
+競程知識庫、題目程式與 TOI 訓練紀錄。
+
+## 專案導覽
+
+| 路徑 | 用途 |
+| --- | --- |
+| `docs/problems/` | 舊有題目程式，保留原結構 |
+| `docs/problem_solutions/` | 題解筆記 |
+| `docs/techniques/` | 演算法知識與技巧 |
+| `docs/mindset_and_implementation/` | 心態、策略與實作原則 |
+| `docs/templates/` | C++ 演算法模板 |
+| [docs/training/](docs/training/index.md) | v0.1 / v0.2 訓練格式、模板與操作說明 |
+| `scripts/`、`stats/` | CLI、統計程式與原有分類資料 |
+| `tests/` | Training CLI 與舊解析器回歸測試 |
+| [inbox/](inbox/README.md) | 尚待確認來源的程式與草稿 |
+
+## 記錄一次練習
+
+```bash
+python -m pip install -r requirements-training.txt
+python scripts/training.py start CF-XXXX-C --mode thinking
+python scripts/training.py phase thinking
+python scripts/training.py finish
+```
+
+不必 AC 或寫 C++ 也能記錄；關閉 CLI 後計時狀態會保留，休息前請 `pause`。
+詳見 [Training 使用說明](docs/training/index.md)。本版尚未提供訓練統計與 Dashboard。
+
 ## 統計
 
 ## Daily Solved Problems
 
-![daily solved](docs/heatmap.svg)
+![daily solved](docs/public/heatmap.svg)
 
 預期題數： $38 \times (7 + 5) = 456$
 
@@ -92,7 +120,7 @@
 | `dijkstra` | 3 | 3 | 4.7/5 | 4.7/5 | 5.0/5 | 5.0/5 | 96.3% | 精通 | reading_misunderstanding(1), template_not_familiar(1) | 2026-07-29 |
 | `greedy` | 24 | 23 | 4.8/5 | 4.8/5 | 4.8/5 | 4.8/5 | 96.0% | 精通 | debugging_slow(1), overcomplicated_solution(1), special_case_not_found(1) | 2026-11-07 |
 | `math` | 6 | 5 | 4.6/5 | 5.0/5 | 5.0/5 | 4.6/5 | 96.0% | 精通 | - | 2026-08-29 |
-| `difference` | 4 | 4 | 4.5/5 | 5.0/5 | 5.0/5 | 4.5/5 | 95.0% | 精通 | */(1), overcomplicated_solution(1) | 2026-08-07 |
+| `difference` | 4 | 4 | 4.5/5 | 5.0/5 | 5.0/5 | 4.5/5 | 95.0% | 精通 | overcomplicated_solution(1) | 2026-08-07 |
 | `monotonic_sequence` | 1 | 1 | 5.0/5 | 5.0/5 | 4.0/5 | 5.0/5 | 95.0% | 精通 | - | 2026-04-18 |
 | `geometry` | 3 | 2 | 4.5/5 | 5.0/5 | 4.5/5 | 5.0/5 | 94.5% | 精通 | integer_overflow(1) | 2026-07-24 |
 | `range_dp` | 7 | 6 | 4.0/5 | 5.0/5 | 5.0/5 | 5.0/5 | 94.0% | 精通 | constant(1) | 2026-07-30 |
@@ -102,7 +130,7 @@
 | `tree` | 3 | 2 | 5.0/5 | 4.5/5 | 4.0/5 | 5.0/5 | 92.5% | 精通 | reading_misunderstanding(1) | 2026-07-27 |
 | `find_cycle` | 2 | 2 | 4.5/5 | 4.5/5 | 4.5/5 | 5.0/5 | 92.0% | 精通 | - | 2026-08-22 |
 | `rolling_hash` | 3 | 2 | 3.5/5 | 5.0/5 | 5.0/5 | 5.0/5 | 91.0% | 精通 | - | 2026-08-06 |
-| `tree_dp` | 3 | 2 | 3.5/5 | 5.0/5 | 5.0/5 | 5.0/5 | 91.0% | 精通 | */(1) | 2026-07-15 |
+| `tree_dp` | 3 | 2 | 3.5/5 | 5.0/5 | 5.0/5 | 5.0/5 | 91.0% | 精通 | - | 2026-07-15 |
 | `subtree_merge_dp` | 2 | 2 | 3.5/5 | 5.0/5 | 5.0/5 | 5.0/5 | 91.0% | 精通 | - | 2026-07-15 |
 | `implementation` | 2 | 1 | 5.0/5 | 4.0/5 | 4.0/5 | 5.0/5 | 90.0% | 精通 | reading_misunderstanding(1) | 2026-11-07 |
 | `1d_prefix_sum` | 11 | 7 | 4.4/5 | 4.4/5 | 4.4/5 | 4.7/5 | 89.7% | 熟練 | debugging_slow(1), not_learned(1), overcomplicated_solution(1) | 2026-08-29 |
@@ -110,8 +138,8 @@
 | `delayed_greedy` | 1 | 1 | 3.0/5 | 5.0/5 | 5.0/5 | 5.0/5 | 88.0% | 熟練 | - | 2026-08-07 |
 | `digit_dp` | 1 | 1 | 3.0/5 | 5.0/5 | 5.0/5 | 5.0/5 | 88.0% | 熟練 | - | 2026-07-11 |
 | `counting_equivalent_states` | 3 | 2 | 4.0/5 | 5.0/5 | 4.0/5 | 4.5/5 | 87.0% | 熟練 | debugging_slow(1), overcomplicated_solution(1) | 2026-07-06 |
-| `dp` | 11 | 7 | 4.0/5 | 4.7/5 | 4.7/5 | 3.9/5 | 86.6% | 熟練 | wrong_idea(2), */(1), debugging_slow(1) | 2026-11-14 |
-| `segment_tree` | 5 | 5 | 2.6/5 | 5.0/5 | 5.0/5 | 5.0/5 | 85.6% | 熟練 | */(1) | 2026-07-10 |
+| `dp` | 11 | 7 | 4.0/5 | 4.7/5 | 4.7/5 | 3.9/5 | 86.6% | 熟練 | wrong_idea(2), debugging_slow(1) | 2026-11-14 |
+| `segment_tree` | 5 | 5 | 2.6/5 | 5.0/5 | 5.0/5 | 5.0/5 | 85.6% | 熟練 | - | 2026-07-10 |
 | `complicated_implementation` | 1 | 1 | 5.0/5 | 4.0/5 | 3.0/5 | 5.0/5 | 85.0% | 熟練 | reading_misunderstanding(1) | 2026-06-12 |
 | `inclusion_exclusion` | 2 | 1 | 3.0/5 | 5.0/5 | 5.0/5 | 4.0/5 | 84.0% | 熟練 | - | 2026-04-26 |
 | `2d_map_implementation` | 4 | 4 | 4.0/5 | 4.0/5 | 4.0/5 | 4.8/5 | 83.0% | 熟練 | not_learned(1), overcomplicated_solution(1) | 2026-06-13 |
@@ -134,7 +162,6 @@
 | 錯誤類型 | 次數 |
 | --- | ---: |
 | `overcomplicated_solution` | 6 |
-| `*/` | 4 |
 | `debugging_slow` | 4 |
 | `wrong_idea` | 4 |
 | `not_learned` | 3 |

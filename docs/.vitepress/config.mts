@@ -29,9 +29,20 @@ export default defineConfig({
       { text: '競程介紹', link: '/mindset_and_implementation/index' },
       { text: '解題知識與技巧', link: 'techniques/index'},
       { text: '題解', link: 'problem_solutions/index.md' },
+      { text: '訓練紀錄', link: '/training/' },
     ],
 
     sidebar: {
+      '/training/': [
+        {
+          text: 'Training v0.1 / v0.2',
+          items: [
+            { text: '使用說明與資料格式', link: '/training/' },
+            { text: 'Attempt 模板', link: '/training/templates/attempt' },
+            { text: 'Contest 模板', link: '/training/templates/contest' },
+          ]
+        }
+      ],
       '/mindset_and_implementation/': [
         {
           text: '競程、心態與策略',
