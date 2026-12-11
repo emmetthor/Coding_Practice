@@ -38,6 +38,7 @@ export default defineConfig({
           text: 'Training v0.1 / v0.2',
           items: [
             { text: '使用說明與資料格式', link: '/training/' },
+            { text: 'CLI 操作教學', link: '/training/cli-guide' },
             { text: 'Attempt 模板', link: '/training/templates/attempt' },
             { text: 'Contest 模板', link: '/training/templates/contest' },
           ]

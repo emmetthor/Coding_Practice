@@ -3,16 +3,20 @@
 記錄每一次練習，即使沒有寫程式、沒有找到解法，也可以保存 Attempt。
 本版提供 Markdown 資料格式與本地計時 CLI；統計、Dashboard、比賽多題切換留待後續版本。
 
+第一次使用請先看 [CLI 操作教學](./cli-guide.md)，包含環境設定、Thinking 練習、結果填寫與常見問題。
+
 ## 開始使用
 
 需要 Python 3.10 以上。從 repository 根目錄執行：
 
 ```bash
-python -m pip install -r requirements-training.txt
-python scripts/training.py start CF-XXXX-C --mode thinking
-python scripts/training.py phase thinking
-python scripts/training.py phase verification
-python scripts/training.py finish
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-training.txt
+python3 scripts/training.py start CF-XXXX-C --mode thinking
+python3 scripts/training.py phase thinking
+python3 scripts/training.py phase verification
+python3 scripts/training.py finish
 ```
 
 `finish` 先停止計時，再詢問結果、提示程度、證明、觀察與錯誤，確認後保存。
@@ -22,13 +26,13 @@ python scripts/training.py finish
 不需要互動時，例如記錄未解出的練習：
 
 ```bash
-python scripts/training.py finish --yes --result no_solution --assistance none
+python3 scripts/training.py finish --yes --result no_solution --assistance none
 ```
 
 純思考推導成功，需明確記錄 `valid`，並留下正確性論證：
 
 ```bash
-python scripts/training.py finish --yes --result correct_solution --assistance none --proof valid --correctness '填寫你的實際論證'
+python3 scripts/training.py finish --yes --result correct_solution --assistance none --proof valid --correctness '填寫你的實際論證'
 ```
 
 CLI 只驗證欄位一致性與論證是否填寫，**不會判斷證明是否正確**。
@@ -52,7 +56,7 @@ CLI 只驗證欄位一致性與論證是否填寫，**不會判斷證明是否�
 | `validate` | 驗證 attempts/、contests/ 的 YAML、欄位與重複 ID |
 | `validate PATH ...` | 驗證指定紀錄或資料夾 |
 
-完整參數可用 `python scripts/training.py --help`、`start --help`、`finish --help` 查看。
+完整參數可用 `python3 scripts/training.py --help`、`start --help`、`finish --help` 查看。
 從其他目錄執行腳本仍會使用該腳本所在 repository；測試或管理其他資料時可在子指令前加 `--root PATH`。
 
 一次只有一個未完成 Session，避免不同題目同時計時。重新練習同一道題時，先 finish，再 start 相同題目 ID；每次都產生新的 Attempt ID。
@@ -167,8 +171,8 @@ Missed Score = Potential Score − Actual Score；任一未知就維持未知。
 ## 開發驗證
 
 ```bash
-python -m unittest discover -s tests -v
-python scripts/training.py validate
+python3 -m unittest discover -s tests -v
+python3 scripts/training.py validate
 npm ci
 npm run docs:build
 ```

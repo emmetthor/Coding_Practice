@@ -19,14 +19,18 @@
 ## 記錄一次練習
 
 ```bash
-python -m pip install -r requirements-training.txt
-python scripts/training.py start CF-XXXX-C --mode thinking
-python scripts/training.py phase thinking
-python scripts/training.py finish
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-training.txt
+python3 scripts/training.py start CF-XXXX-C --mode thinking
+python3 scripts/training.py phase thinking
+python3 scripts/training.py finish
 ```
 
 不必 AC 或寫 C++ 也能記錄；關閉 CLI 後計時狀態會保留，休息前請 `pause`。
 詳見 [Training 使用說明](docs/training/index.md)。本版尚未提供訓練統計與 Dashboard。
+
+第一次使用請看 [CLI 操作教學](docs/training/cli-guide.md)，包含從 `scripts/` 操作、純思考結束與結果填寫。
 
 ## 統計
 
